@@ -55,15 +55,7 @@ extern int yydebug;
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
     NUMBER = 258,                  /* NUMBER  */
-    ADD = 259,                     /* ADD  */
-    SUB = 260,                     /* SUB  */
-    MUL = 261,                     /* MUL  */
-    DIV = 262,                     /* DIV  */
-    ABS = 263,                     /* ABS  */
-    OP = 264,                      /* OP  */
-    CP = 265,                      /* CP  */
-    EOL = 266,                     /* EOL  */
-    NEG = 267                      /* NEG  */
+    EOL = 259                      /* EOL  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -72,12 +64,12 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 11 "fb3-1.y"
+#line 9 "fb3-1.y"
 
-	struct ast *a;
-	double d;
+  struct ast *a;
+  double d;
 
-#line 81 "fb3-1.tab.h"
+#line 73 "fb3-1.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
