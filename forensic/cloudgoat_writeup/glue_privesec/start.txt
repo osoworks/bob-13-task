@@ -1,0 +1,2 @@
+cg_web_site_ip = <CLOUDGOAT_WEB_IP>
+cg_web_site_port = 5000
