@@ -1,6 +1,13 @@
 # WinRecallAnalyzer
 
-Windows Recall forensic research tool. It combines captures, OCR text, application, file and browser records with Windows artifacts. Based on the original WinRecallAnalyzer authors' MIT-licensed project, this source candidate preserves the existing GUI and research workflows. It is a **research prototype**. See [docs/feature-status.md](docs/feature-status.md) for what is implemented and how each feature was checked.
+![Windows Recall](docs/recall-logo.png)
+
+Windows Recall forensic research tool. It combines captures, OCR text, application, file and browser records with Windows artifacts. Based on the original [WinRecallAnalyzer](https://github.com/Perk31e/WinRecallAnalyzer) project (2024, MIT license); this version preserves its GUI and research workflows. It is a **research prototype**. See [docs/feature-status.md](docs/feature-status.md) for what is implemented and how each feature was checked.
+
+## What is Windows Recall?
+
+1. Windows Recall takes a snapshot of the screen every few seconds and runs OCR on it, storing the results in a searchable database (`ukg.db`) with the images in `ImageStore`.
+2. This lets users revisit and find past screen content directly from that database. For an investigator, the same store records which windows, applications, web pages and files were on screen and when.
 
 ## Run on Windows
 
