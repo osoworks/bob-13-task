@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": 0,
+    "diagnostic_copy_only": true,
+    "substituted_tokenizer_integrity": [
+      [
+        "malformed inverted index for FTS5 table main.WindowCaptureTextIndex"
+      ]
+    ]
+  },
+  {
+    "scenario": 1,
+    "diagnostic_copy_only": true,
+    "substituted_tokenizer_integrity": [
+      [
+        "malformed inverted index for FTS5 table main.WindowCaptureTextIndex"
+      ]
+    ]
+  }
+]

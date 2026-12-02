@@ -1,0 +1,16 @@
+[
+  {
+    "scenario": 0,
+    "integrity": "FAILED: SQL logic error",
+    "window_capture_rows": 844,
+    "evidence_unchanged": true,
+    "export": "passed"
+  },
+  {
+    "scenario": 1,
+    "integrity": "FAILED: SQL logic error",
+    "window_capture_rows": 83,
+    "evidence_unchanged": true,
+    "export": "passed"
+  }
+]

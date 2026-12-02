@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.db
+*.db-*
+*.sqlite*
+*.sidb*
+*.wal
+*.exe
+*.dll
+*.csv
+*.zip
+ImageStore/
+Recall_load/
+Recover_Output/
+*result*.json

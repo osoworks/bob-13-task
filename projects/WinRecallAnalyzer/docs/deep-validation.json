@@ -1,0 +1,225 @@
+{
+  "cases": [
+    {
+      "scenario": 0,
+      "wal": {
+        "page_size": 4096,
+        "valid_frames": 394,
+        "commits": 67,
+        "last_commit_frame": 394,
+        "stop_reason": "salt_mismatch_or_previous_generation"
+      },
+      "physical_table_checks": {
+        "_MigrationMetadata": [
+          [
+            "ok"
+          ]
+        ],
+        "IdTable": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCapture": [
+          [
+            "ok"
+          ]
+        ],
+        "App": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureAppRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "File": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureFileRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "Web": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureWebRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "ScreenRegion": [
+          [
+            "ok"
+          ]
+        ],
+        "Topic": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTopicRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "AppDwellTime": [
+          [
+            "ok"
+          ]
+        ],
+        "WebDomainDwellTime": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_data": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_idx": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_content": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_docsize": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_config": [
+          [
+            "ok"
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": 1,
+      "wal": {
+        "page_size": 4096,
+        "valid_frames": 824,
+        "commits": 140,
+        "last_commit_frame": 824,
+        "stop_reason": "salt_mismatch_or_previous_generation"
+      },
+      "physical_table_checks": {
+        "_MigrationMetadata": [
+          [
+            "ok"
+          ]
+        ],
+        "IdTable": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCapture": [
+          [
+            "ok"
+          ]
+        ],
+        "App": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureAppRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "File": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureFileRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "Web": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureWebRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "ScreenRegion": [
+          [
+            "ok"
+          ]
+        ],
+        "Topic": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTopicRelation": [
+          [
+            "ok"
+          ]
+        ],
+        "AppDwellTime": [
+          [
+            "ok"
+          ]
+        ],
+        "WebDomainDwellTime": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_data": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_idx": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_content": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_docsize": [
+          [
+            "ok"
+          ]
+        ],
+        "WindowCaptureTextIndex_config": [
+          [
+            "ok"
+          ]
+        ]
+      }
+    }
+  ],
+  "full_row_comparison": {
+    "before": 844,
+    "after": 83,
+    "identical": 0,
+    "before_only_candidates": 844,
+    "after_only": 83
+  }
+}

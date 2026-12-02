@@ -1,0 +1,44 @@
+{
+  "seed": 13,
+  "rows_before": 1000,
+  "evaluate": {
+    "ground_truth_rows": 1000,
+    "recovered": 940,
+    "recall": 0.94,
+    "exact_row_matches_any_version": 940,
+    "exact_row_matches_selected_version": 938,
+    "exact_rate_selected_version": 0.938,
+    "field_mismatches": {},
+    "recovered_with_verified_page": 940,
+    "recovered_from_unverified_wal_only": 0,
+    "false_positives_within_ground_truth_range": 0,
+    "candidates_newer_than_ground_truth": 0,
+    "candidates_newer_than_ground_truth_unverified": 0,
+    "App": {
+      "deleted_in_ground_truth": 0,
+      "recovered": 0,
+      "exact": 0,
+      "false_positives": 0,
+      "candidates_newer_than_ground_truth": 0
+    },
+    "Web": {
+      "deleted_in_ground_truth": 115,
+      "recovered": 64,
+      "exact": 63,
+      "false_positives": 0,
+      "candidates_newer_than_ground_truth": 0
+    },
+    "AppRelation": {
+      "deleted_in_ground_truth": 1000,
+      "recovered": 940,
+      "false_positives": 0,
+      "candidates_newer_than_ground_truth": 0
+    },
+    "WebRelation": {
+      "deleted_in_ground_truth": 115,
+      "recovered": 59,
+      "false_positives": 0,
+      "candidates_newer_than_ground_truth": 0
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "method": "Two before/after snapshot pairs of the same Recall store. Ground truth = WindowCapture rows of the BEFORE snapshot; every such Id is absent from the AFTER snapshot's live table. Candidates are carved from the AFTER snapshot only. 'recovered' (Id recall) = the Id is carved at all. 'exact_any_version' = some carved version equals the truth in all 9 original columns (Id..TimeStamp); 'exact_selected' = the version the tool outputs does. Ground truth is read with the BEFORE store's WAL. 'unknown_ids_within_ground_truth_range' = carved Ids <= max(ground-truth Id) that are not in the ground truth; this is the only false-positive measure the data supports. Candidates with larger Ids are reported as unjudgeable, so the output as a whole is not shown to be error-free.",
+  "integrity": {
+    "plain_integrity_check": "SQL logic error (both pairs)",
+    "cause": "FTS5 table WindowCaptureTextIndex uses tokenizer msft_icu, unavailable outside Windows Recall",
+    "integrity_check_with_fts5_definition_removed_on_copy": "ok (all four databases)"
+  },
+  "wal_frame_verification": {
+    "rule": "current generation: cumulative checksum chain from the WAL header, every frame after the first mismatch unverified (SQLite rule); older generations: anchored once at the first surviving frame of each salt run (that frame unverified), never re-anchored after a mismatch. An earlier version re-anchored after mismatches; no mismatch occurs in either real WAL, so these counts are unchanged.",
+    "pair_A": {
+      "current_committed": 824,
+      "previous_committed": 188,
+      "previous_unverified": 3,
+      "sqlite_wal_checkpoint_frames_on_copy": 824
+    },
+    "pair_B": {
+      "current_committed": 937,
+      "previous_committed": 118,
+      "previous_unverified": 2,
+      "sqlite_wal_checkpoint_frames_on_copy": 937
+    }
+  },
+  "pairs": [
+    {
+      "pair": "A (tool-development scenario, 2024-12-20)",
+      "before": {
+        "rows": 844,
+        "id_range": [
+          2,
+          3850
+        ]
+      },
+      "after": {
+        "live_rows": 83,
+        "id_range": [
+          4719,
+          4856
+        ],
+        "freelist_pages": 146,
+        "wal_frames": 1015
+      },
+      "recall_recovery.py": {
+        "recovered": 719,
+        "recall": 0.852,
+        "mismatch": {
+          "Properties": 2
+        },
+        "unknown_ids_within_ground_truth_range": 0,
+        "unjudgeable_candidates_newer_than_ground_truth": 504,
+        "unjudgeable_candidates_unverified_page_only": 0,
+        "exact_any_version": 717,
+        "exact_selected": 716,
+        "exact_selected_rate": 0.848,
+        "recovered_with_verified_page": 719
+      },
+      "legacy_sqlite_recover_db_only": {
+        "recovered": 576,
+        "recall": 0.682,
+        "exact": 575,
+        "unknown_ids_within_ground_truth_range": 0
+      },
+      "legacy_sqlite_recover_after_wal_checkpoint": {
+        "recovered": 548,
+        "recall": 0.649,
+        "exact": 547,
+        "unknown_ids_within_ground_truth_range": 0
+      },
+      "gui_recovery_tab_merged": {
+        "rows": 1223,
+        "recovered": 719,
+        "recall": 0.852,
+        "unknown_ids_within_ground_truth_range": 0,
+        "unjudgeable_rows": 504,
+        "legacy_rows": 875,
+        "both_same_content": 874,
+        "both_different_content": 1,
+        "carver_added": 348,
+        "carver_added_unverified": 0,
+        "different_content_note": "Id 2704: .recover TimeStamp wrong (17613963273741); carver returned a different committed version (IsProcessed 0, Properties missing)",
+        "exact": 717,
+        "exact_rate": 0.85,
+        "correct_id_wrong_content": [
+          {
+            "Id": 1615,
+            "source": "carver",
+            "fields": [
+              "Properties"
+            ]
+          },
+          {
+            "Id": 2704,
+            "source": ".recover (carver version differs)",
+            "fields": [
+              "Properties",
+              "TimeStamp"
+            ]
+          }
+        ],
+        "ids_with_two_carved_versions": 14
+      },
+      "carver_only_gui_without_sqlite3_clean_venv": {
+        "rows": 1223,
+        "id_recall": 719,
+        "exact": 716
+      }
+    },
+    {
+      "pair": "B (snapshot-deletion experiment, 2024-11-20)",
+      "before": {
+        "rows": 831,
+        "id_range": [
+          2,
+          3056
+        ]
+      },
+      "after": {
+        "live_rows": 273,
+        "id_range": [
+          3090,
+          3790
+        ],
+        "freelist_pages": 76
+      },
+      "recall_recovery.py": {
+        "recovered": 646,
+        "recall": 0.777,
+        "mismatch": {
+          "Properties": 2
+        },
+        "unknown_ids_within_ground_truth_range": 0,
+        "unjudgeable_candidates_newer_than_ground_truth": 0,
+        "exact_any_version": 644,
+        "exact_selected": 644,
+        "exact_selected_rate": 0.775,
+        "recovered_with_verified_page": 646
+      },
+      "legacy_sqlite_recover_db_only": {
+        "recovered": 539,
+        "recall": 0.649,
+        "exact": 537,
+        "unknown_ids_within_ground_truth_range": 0
+      },
+      "gui_recovery_tab_merged": {
+        "rows": 648,
+        "recovered": 648,
+        "recall": 0.78,
+        "unknown_ids_within_ground_truth_range": 0,
+        "legacy_rows": 539,
+        "both_same_content": 537,
+        "both_different_content": 0,
+        "legacy_only": 2,
+        "carver_added": 109,
+        "carver_added_unverified": 0,
+        "exact": 644,
+        "exact_rate": 0.775,
+        "correct_id_wrong_content": [
+          {
+            "Id": 2181,
+            "source": "carver",
+            "fields": [
+              "Properties"
+            ]
+          },
+          {
+            "Id": 2907,
+            "source": "carver",
+            "fields": [
+              "Properties"
+            ]
+          },
+          {
+            "Id": 2547,
+            "source": ".recover only",
+            "fields": [
+              "Properties",
+              "TimeStamp"
+            ]
+          },
+          {
+            "Id": 2786,
+            "source": ".recover only",
+            "fields": [
+              "Properties",
+              "TimeStamp"
+            ]
+          }
+        ],
+        "ids_with_two_carved_versions": 4
+      }
+    }
+  ],
+  "related_tables_carver": {
+    "pair_A": {
+      "App": {
+        "deleted": 26,
+        "recovered": 14,
+        "exact": 13,
+        "unknown_ids_within_range": 0,
+        "unjudgeable": 5
+      },
+      "Web": {
+        "deleted": 10,
+        "recovered": 0,
+        "unknown_ids_within_range": 0
+      },
+      "WindowCaptureAppRelation": {
+        "deleted": 136,
+        "recovered": 0,
+        "unknown_pairs_within_range": 0,
+        "unjudgeable": 1
+      },
+      "WindowCaptureWebRelation": {
+        "deleted": 15,
+        "recovered": 0,
+        "unknown_pairs_within_range": 0
+      }
+    },
+    "pair_B": {
+      "App": {
+        "deleted": 17,
+        "recovered": 0,
+        "unknown_ids_within_range": 0,
+        "unjudgeable": 1
+      },
+      "Web": {
+        "deleted": 8,
+        "recovered": 1,
+        "exact": 1,
+        "unknown_ids_within_range": 0
+      },
+      "WindowCaptureAppRelation": {
+        "deleted": 120,
+        "recovered": 0,
+        "unknown_pairs_within_range": 0
+      },
+      "WindowCaptureWebRelation": {
+        "deleted": 9,
+        "recovered": 1,
+        "unknown_pairs_within_range": 0
+      }
+    },
+    "legacy_wal_page_replacement": "0 deleted rows recovered in every related table, both pairs"
+  },
+  "srum_correlation_pair_A_before": {
+    "reader_validation": "srum_reader.py (dissect.esedb 3.18) vs archived SrumECmd CSV of the 2024-11-18 SRUDB.dat: 320/320 rows identical in Id, Timestamp, ExeInfo, Sid, UserId, AppId, ForegroundCycleTime, BackgroundCycleTime, FaceTime; multiset comparison, 0 rows on either side only; needs optional dissect.esedb, not part of unit tests",
+    "srum_rows": 462,
+    "captures_utc": [
+      "2024-12-20 07:01:32",
+      "2024-12-20 07:55:20"
+    ],
+    "srum_writes_in_capture_window": [
+      "2024-12-20 07:38:00"
+    ],
+    "previous_srum_write": "2024-11-02 05:27:00",
+    "app_rows": 135,
+    "tool_value_shown": 8,
+    "tool_no_row_within_1_min": 104,
+    "tool_no_row_for_executable": 23,
+    "captures_after_last_srum_write": 52,
+    "covered_captures_with_same_exe_row_fg_gt_0": 77,
+    "covered_captures_without_same_exe_row": 6,
+    "tool_value_srum_row_written_after_capture": 4,
+    "tool_value_srum_row_same_minute": 2,
+    "tool_value_srum_row_written_before_capture": 2,
+    "assumption": "77/83 assumes the first SRUM write after a capture covers it; the aggregation period of the 07:38 row is not established (previous row in file 48 days earlier; device may have been off; ESE logs not replayed)"
+  },
+  "notes": [
+    "Legacy-recovered Ids are a subset of carver Ids in pair A; in pair B two Ids are legacy-only.",
+    "Unrecovered rows were overwritten (b-tree rebalancing, page reuse) or were the first cell of a freeblock whose length/rowid bytes SQLite overwrites; the carver does not guess Ids.",
+    "The 504 pair-A candidates fall strictly between the two snapshot times and are monotonic in Id/time, but have no ground truth.",
+    "Checkpointing the WAL before recovery lowers recall; recovery must read unmodified evidence copies.",
+    "ForegroundCycleTime is a CPU cycle count; versions before this candidate displayed it as minutes/seconds.",
+    "Cause of Properties/TimeStamp errors in rows with correct Ids is not established; the carver combines database-file overflow pages with one WAL page, so reused or different-time pages may be mixed.",
+    "PageSourceCheck / page_check describe the origin of the bytes, not record correctness."
+  ],
+  "combined_pairs": {
+    "ground_truth": 1675,
+    "gui_id_recall": 1367,
+    "gui_id_recall_rate": 0.816,
+    "gui_exact": 1361,
+    "gui_exact_rate": 0.813,
+    "legacy_id_recall": 1115,
+    "legacy_id_recall_rate": 0.666
+  }
+}

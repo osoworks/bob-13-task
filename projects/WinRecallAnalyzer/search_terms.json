@@ -1,0 +1,268 @@
+[
+  {
+    "enabled": false,
+    "name": "유출 경로 - 메일 기반",
+    "term": "{메일 사용 기록} && ({문서 파일} || {압축 파일} || {코드/개발 파일})",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "금융 활동 기록",
+    "term": "송금 || 입금 || 출금 || 이체 || 거래내역 || 계좌 || 잔액 || 대출 || 상환 || 은행 || 수수료 || 금액 || 잔액조회 || 송금 완료 || 로그인 || OTP || 인증번호 || 계좌번호 || 이체 완료",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "유출 경로 - 클라우드 서비스",
+    "term": "{클라우드 및 파일 공유 서비스 사용 기록} && {자료 송수신}",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "유출 경로 - 웹 기반",
+    "term": "{브라우저} && {자료 송수신}",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": true,
+    "name": "외장 저장장치 기록",
+    "term": "(!! c:\\ && :\\) || (usb 드라이브 || USB || 이동식 디스크 || Removable Disk)",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "내부 자료 유출",
+    "term": "{내부 자료} && {자료 송수신}",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "자료 송수신 기록",
+    "term": "({문서 파일} || {압축 파일} || {코드/개발 파일} || {CAD/3D 파일} || {기타 파일} || {이미지 파일} || {오디오 파일} || {비디오 파일}) && {자료 송수신}",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "증거 은닉 및 삭제",
+    "term": "{데이터 삭제 및 파기} || fraudulent || altered documents || 은닉 || 삭제 기록",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "횡령 - 청구서 조작",
+    "term": "billing fraud || 청구서 조작 || invoice fraud || 인보이스 조작",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "횡령 - 결제 조작",
+    "term": "check tampering || 결제 조작 || payment fraud || 지불 조작",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "횡령 - 급여 부정",
+    "term": "payroll fraud || 급여 부정 || salary fraud || 급여 조작",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "행동 징후",
+    "term": "behavioral red flags || 행동 징후 || 비정상 행위 || 패턴 분석",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "무단 접근 및 데이터 유출",
+    "term": "{무단 접근} && ({문서 파일} || {압축 파일} || {기타 파일})",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "내부자 위협",
+    "term": "internal threat || insider || 내부자 위협 || 정보 유출 || collusion || 공모",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "메일 사용 기록",
+    "term": "mail || 메일 || outlook || 아웃룩",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "메일을 통한 자료 송수신",
+    "term": "{메일 사용 기록} && {자료 송수신}",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "PC 메신저 사용 기록",
+    "term": "kakaotalk || 카카오톡 || telegram || 텔레그램 || discord || 디스코드 || slack || whatsapp || 메시지 전송",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "PC 메신저를 통한 자료 송수신",
+    "term": "{PC 메신저 사용 기록} && {자료 송수신}",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "클라우드 및 파일 공유 서비스 사용 기록",
+    "term": "cloud || drive || dropbox || shared drive || 공유 폴더 || network drive || 네트워크 드라이브 || smb || ftp || nfs || wetransfer || onedrive || sharepoint || 파일 공유",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "보안 정책 위반",
+    "term": "{무단 접근} || {민감 정보 관리 정책 위반}",
+    "and_checked": true,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "민감 정보 포함 여부",
+    "term": "주민등록번호 || 카드 || 계좌 || 전화 || 비밀번호 || 암호 || API 키 || 토큰 || 인증 코드 || password || api key || token || secret",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "데이터 삭제 및 파기",
+    "term": "delete || erase || wipe || 삭제 || 정리",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "화면 캡처 및 기록",
+    "term": "화면 캡처 || capture ||스크린샷 || snipping tool || screenshot || recording || 녹화",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "프롬프트 실행",
+    "term": "cmd || powershell || bash || 터미널 || 스크립트 실행 || 명령 프롬프트",
+    "and_checked": false,
+    "or_checked": false
+  },
+  {
+    "enabled": false,
+    "name": "내부 자료",
+    "term": "(confidential || 기밀 || restricted || 제한 || secret || 시크릿 || 비밀 || internal || 내부 || 보안 || 내부 || proposal || plan || 플랜 || report || 리포트 || client || 클라이언트 || employee || 직원 || cr || proj_ || project || prj || 프로젝트) && ({문서 파일} || {압축 파일} || {코드/개발 파일} || {CAD/3D 파일} || {기타 파일} || {이미지 파일} || {오디오 파일} || {비디오 파일})",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "이미지 파일",
+    "term": ".jpg || .jpeg || .png || .gif || .bmp || .webp || .svg || .tiff || .ico",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "문서 파일",
+    "term": ".pdf || .docx || .doc || .xlsx || .xls || .pptx || .ppt || .txt || .rtf || .odt || .ods || .odp",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "압축 파일",
+    "term": ".zip || .rar || .7z || .tar || .gz || .bz2",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "오디오 파일",
+    "term": ".mp3 || .wav || .ogg || .flac || .m4a || .aac",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "비디오 파일",
+    "term": ".mp4 || .avi || .mkv || .mov || .wmv || .flv || .webm",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "코드/개발 파일",
+    "term": ".js || .jsx || .ts || .tsx || .html || .css || .scss || .json || .xml || .yaml || .yml || .md",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "CAD/3D 파일",
+    "term": ".dwg || .dxf || .stl || .obj",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "기타 파일",
+    "term": ".csv || .sql || .db || .mdb || .accdb || .psd || .ai || .eps",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "시크릿 탭",
+    "term": "(%Web% == N/A) && {브라우저}",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "브라우저",
+    "term": "chrome || 크롬 || edge || 엣지 || safari || 사파리 || firefox || 파이어폭스 || opera || 오페라 || brave || 브레이브 || vivaldi || 비발디 || whale || 웨일",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "무단 접근",
+    "term": "unauthorized || access denied || login failed || 무단 접근",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "민감 정보 관리 정책 위반",
+    "term": "{민감 정보 포함 여부} && (expired || weak)",
+    "and_checked": false,
+    "or_checked": true
+  },
+  {
+    "enabled": false,
+    "name": "자료 송수신",
+    "term": "upload || 업로드 || save as || 다른 이름으로 저장 || download || 다운로드 || 다운 받기 || saving ||저장 중 || save || 저장 || 파일 저장 ",
+    "and_checked": false,
+    "or_checked": true
+  }
+]

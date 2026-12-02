@@ -1,0 +1,6 @@
+PySide6>=6.8.0.2
+pandas>=2.2.3
+sqlparse>=0.5.2
+pytz>=2024.2
+# SRUM fallback when SrumECmd is missing or cannot open the database (Apache-2.0)
+dissect.esedb>=3.18

@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": 0,
+    "loader": "load_data_from_db",
+    "rows": 844
+  },
+  {
+    "scenario": 0,
+    "loader": "load_app_data_from_db",
+    "rows": 135
+  },
+  {
+    "scenario": 0,
+    "loader": "load_web_data",
+    "rows": 844
+  },
+  {
+    "scenario": 1,
+    "loader": "load_data_from_db",
+    "rows": 83
+  },
+  {
+    "scenario": 1,
+    "loader": "load_app_data_from_db",
+    "rows": 8
+  },
+  {
+    "scenario": 1,
+    "loader": "load_web_data",
+    "rows": 83
+  }
+]
