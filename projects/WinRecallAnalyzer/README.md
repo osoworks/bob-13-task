@@ -4,7 +4,7 @@
   <img src="docs/recall-logo.png" alt="Windows Recall" width="420">
 </p>
 
-Windows Recall forensic research tool. It combines captures, OCR text, application, file and browser records with Windows artifacts. Based on the original [WinRecallAnalyzer](https://github.com/Perk31e/WinRecallAnalyzer) project (2024, MIT license); this version preserves its GUI and research workflows. It is a **research prototype**. See [docs/feature-status.md](docs/feature-status.md) for what is implemented and how each feature was checked.
+Windows Recall forensic research tool. It combines captures, OCR text, application, file and browser records with Windows artifacts. Based on the original WinRecallAnalyzer project (2024, MIT license); this version preserves its GUI and research workflows. It is a **research prototype**. See [docs/feature-status.md](docs/feature-status.md) for what is implemented and how each feature was checked.
 
 ## What is Windows Recall?
 

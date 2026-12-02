@@ -1,9 +1,10 @@
 ### Contributing Guide
 
-1. First, clone the repository:
+1. First, clone the repository and move to this project:
 
    ```
-   git clone https://github.com/Perk31e/WinRecallAnalyzer
+   git clone https://github.com/osoworks/bob-13-task
+   cd bob-13-task/projects/WinRecallAnalyzer
    ```
 
 2. Next, create a new branch for the feature or changes you want to add. For example, if you're adding the `Recovery_Table` feature:
