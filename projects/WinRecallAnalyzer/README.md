@@ -1,6 +1,8 @@
 # WinRecallAnalyzer
 
-![Windows Recall](docs/recall-logo.png)
+<p align="center">
+  <img src="docs/recall-logo.png" alt="Windows Recall" width="420">
+</p>
 
 Windows Recall forensic research tool. It combines captures, OCR text, application, file and browser records with Windows artifacts. Based on the original [WinRecallAnalyzer](https://github.com/Perk31e/WinRecallAnalyzer) project (2024, MIT license); this version preserves its GUI and research workflows. It is a **research prototype**. See [docs/feature-status.md](docs/feature-status.md) for what is implemented and how each feature was checked.
 
@@ -8,6 +10,30 @@ Windows Recall forensic research tool. It combines captures, OCR text, applicati
 
 1. Windows Recall takes a snapshot of the screen every few seconds and runs OCR on it, storing the results in a searchable database (`ukg.db`) with the images in `ImageStore`.
 2. This lets users revisit and find past screen content directly from that database. For an investigator, the same store records which windows, applications, web pages and files were on screen and when.
+
+## Project layout
+
+The modules stay in one flat folder, as in the original project: they import each other by name and the Recovery tab starts the `parse_*.py` scripts from the program folder.
+
+| Area | Files |
+|---|---|
+| Start | [`launch.py`](launch.py), [`start.cmd`](start.cmd), [`main.py`](main.py) (main window, case handling) |
+| Tabs | [`image_table_one.py`](image_table_one.py) (ImageTable), [`app_table.py`](app_table.py) (AppTable, Prefetch, LNK, SRUM), [`web.py`](web.py) (WebTable), [`file_table.py`](file_table.py) (FileTable), [`recovery_table.py`](recovery_table.py) (RecoveryTable), [`Internal_Audit.py`](Internal_Audit.py) (InternalAudit) |
+| Data access | [`database.py`](database.py), [`image_loader.py`](image_loader.py), [`evidence_paths.py`](evidence_paths.py) |
+| Recovery | [`recall_recovery.py`](recall_recovery.py) (carver, CLI), [`parse_recovery.py`](parse_recovery.py) and [`parse_process.py`](parse_process.py) (`sqlite3 .recover` pipeline), [`recovery-wal-app-gui.py`](recovery-wal-app-gui.py) (legacy WAL-page step), [`wal_audit.py`](wal_audit.py) |
+| Search | [`audit_query.py`](audit_query.py), [`search_helpers.py`](search_helpers.py), [`search_terms.json`](search_terms.json) (presets) |
+| Evidence handling | [`case_workspace.py`](case_workspace.py) (per-case archive, manifest, instance lock) |
+| SRUM | [`srum_reader.py`](srum_reader.py) |
+| Research tools | [`artifact_tools.py`](artifact_tools.py), [`synthetic_eval.py`](synthetic_eval.py) |
+| UI helpers | [`FlowLayout.py`](FlowLayout.py), [`no_focus_frame_style.py`](no_focus_frame_style.py), [`style.qss`](style.qss) |
+| Tests and docs | [`tests/`](tests), [`docs/`](docs) |
+
+## Documentation
+
+- [docs/feature-status.md](docs/feature-status.md): what is implemented, what exists only as research material, and how each feature was checked
+- [docs/research-review.md](docs/research-review.md): validation details on real data
+- [docs/recovery-validation.json](docs/recovery-validation.json) and [docs/synthetic-validation.json](docs/synthetic-validation.json): figures behind the tables below
+- [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE)
 
 ## Run on Windows
 
@@ -36,7 +62,7 @@ python artifact_tools.py blob "hex.txt" "decoded.bin" --skip-bytes 4
 python -m unittest discover -s tests -v
 ```
 
-`recall_recovery.py carve` reads ukg.db and ukg.db-wal as raw bytes and writes every WindowCapture record version with its provenance and a live/deleted status. It covers all pages, all WAL frames including older salt generations, freelist pages and unallocated space.
+[`recall_recovery.py`](recall_recovery.py) `carve` reads ukg.db and ukg.db-wal as raw bytes and writes every WindowCapture record version with its provenance and a live/deleted status. It covers all pages, all WAL frames including older salt generations, freelist pages and unallocated space.
 
 Each WAL frame is labelled `committed`, `uncommitted` or `unverified`:
 - **Current generation:** as in SQLite, the cumulative checksum chain starts at the WAL header, and every frame after the first mismatch is `unverified`.
@@ -46,16 +72,16 @@ On both real test stores, the current-generation committed frames equal the fram
 
 `integrity` runs `integrity_check` on a temporary copy with the FTS5 definition removed. `evaluate` scores recovery against an earlier snapshot of the same store. Output files must not already exist.
 
-`synthetic_eval.py` builds before/after snapshots of a WAL-mode store with the Recall schema and fictional values from a fixed seed, deletes the older captures, keeps writing, and scores the carver. With the default seed it gives Id recall 940/1000, exact output rows 938/1000 and 0 unknown Ids ([docs/synthetic-validation.json](docs/synthetic-validation.json)). This synthetic store is easier than real Recall data: for example, 940 of 1000 App relations are recovered here against 0 of 136 in pair A. Use it to reproduce the method, not the real-data figures below.
+[`synthetic_eval.py`](synthetic_eval.py) builds before/after snapshots of a WAL-mode store with the Recall schema and fictional values from a fixed seed, deletes the older captures, keeps writing, and scores the carver. With the default seed it gives Id recall 940/1000, exact output rows 938/1000 and 0 unknown Ids ([docs/synthetic-validation.json](docs/synthetic-validation.json)). This synthetic store is easier than real Recall data: for example, 940 of 1000 App relations are recovered here against 0 of 136 in pair A. Use it to reproduce the method, not the real-data figures below.
 
 ## Optional external tools
 
-PECmd, LECmd, SrumECmd and sqlite3 command-line binaries are not redistributed. Obtain them from their publishers and place them beside main.py with their companion files (see THIRD_PARTY_NOTICES.md). Without them:
+PECmd, LECmd, SrumECmd and sqlite3 command-line binaries are not redistributed. Obtain them from their publishers and place them beside [`main.py`](main.py) with their companion files (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Without them:
 - **Prefetch and LNK panels** stay empty.
 - **Recovery tab:** reports that the `.recover` step failed and shows carver results only. It needs a sqlite3 build that has `.recover`, such as official sqlite-tools 3.29+; Anaconda's build lacks it.
-- **SRUM:** read through `srum_reader.py`.
+- **SRUM:** read through [`srum_reader.py`](srum_reader.py).
 
-SrumECmd uses the host's ESE engine. On a Windows 10 host it cannot open SRUDB.dat from Windows 11 Recall devices, yet exits with code 0 and writes no CSV. In that case, or when SrumECmd is missing, `srum_reader.py` (dissect.esedb, Apache-2.0, included in requirements.txt) produces the same AppResourceUseInfo columns. On a SRUDB.dat with an archived SrumECmd CSV, all 320 rows matched in every column the tool uses. Neither reader replays ESE transaction logs.
+SrumECmd uses the host's ESE engine. On a Windows 10 host it cannot open SRUDB.dat from Windows 11 Recall devices, yet exits with code 0 and writes no CSV. In that case, or when SrumECmd is missing, `srum_reader.py` (dissect.esedb, Apache-2.0, included in [requirements.txt](requirements.txt)) produces the same AppResourceUseInfo columns. On a SRUDB.dat with an archived SrumECmd CSV, all 320 rows matched in every column the tool uses. Neither reader replays ESE transaction logs.
 
 ## Evidence handling
 
@@ -136,7 +162,7 @@ Syntax:
 - Operators: `&&`, `||`, `!!`, and parentheses. `&&` binds tighter than `||`.
 - `{Preset}` expands a named preset.
 
-The expression is now evaluated per capture (`audit_query.py`). Earlier versions had three problems:
+The expression is now evaluated per capture ([`audit_query.py`](audit_query.py)). Earlier versions had three problems:
 - They pulled every `%Field%` condition out of the expression and joined them with AND, ignoring `||`, `!!` and parentheses.
 - NOT failed on captures without App or OCR rows (SQL NULL).
 - Conditions were tested per joined row rather than per capture.
@@ -169,12 +195,14 @@ The suite has 51 tests (`python -m unittest discover -s tests`). They cover:
 - recovery when no WindowCapture row is live
 - the synthetic experiment
 
-Real-data checks are documented in docs/research-review.md and docs/recovery-validation.json; the evidence itself is not published.
+Real-data checks are documented in [docs/research-review.md](docs/research-review.md) and [docs/recovery-validation.json](docs/recovery-validation.json); the evidence itself is not published.
 
-![Recovery tab on a synthetic store](docs/recovery-tab.png)
+<p align="center">
+  <img src="docs/recovery-tab.png" alt="Recovery tab on a synthetic store" width="900">
+</p>
 
 The screenshot uses a synthetic store (fictional apps, titles and times; Recall schema only). Its 200 rows were deleted in the WAL only and are still ordinary cells in the database file, so `.recover` reports none and the carver recovers all 200 with their App relations.
 
 ## License
 
-See LICENSE for the original authors and MIT terms. Third-party components retain their own terms. See CONTRIBUTING.md and THIRD_PARTY_NOTICES.md.
+Released under the MIT license; see [LICENSE](LICENSE) for the original authors and terms. Third-party components keep their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md). Version history: [CHANGELOG.md](CHANGELOG.md).
